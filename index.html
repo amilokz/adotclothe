@@ -142,7 +142,52 @@ footer{border-top:0;padding:0;text-align:left;background:linear-gradient(180deg,
 .ringfloor{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:min(560px,86vw);height:60px;background:radial-gradient(ellipse at center,rgba(201,162,75,.35),transparent 70%);filter:blur(6px)}
 .ringctl{display:flex;gap:10px;justify-content:center;margin-top:6px;flex-wrap:wrap}
 @media(max-width:640px){.ringstage{height:360px}.ring{width:160px;height:220px}}
-</style></head><body>
+
+/* ===== Premium Animation System (2026 patterns) ===== */
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8a6d2b,var(--gold),#ffe9b0);z-index:120;box-shadow:0 0 12px rgba(201,162,75,.8)}
+#preloader{position:fixed;inset:0;background:#0a0a0c;z-index:200;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+#preloader .pring{width:74px;height:74px;border-radius:50%;border:3px solid rgba(201,162,75,.2);border-top-color:var(--gold);animation:spin 0.9s linear infinite}
+#preloader .ptxt{letter-spacing:.35em;font-size:12px;color:var(--gold);text-transform:uppercase;animation:pulse 1.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.4}}
+/* reveal variants */
+[data-anim]{opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+[data-anim="up"]{transform:translateY(44px)}
+[data-anim="left"]{transform:translateX(-54px)}
+[data-anim="right"]{transform:translateX(54px)}
+[data-anim="zoom"]{transform:scale(.86)}
+[data-anim="flip"]{transform:perspective(900px) rotateX(14deg) translateY(30px)}
+[data-anim].in{opacity:1;transform:none}
+/* kinetic marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,#12100a,#1c1708,#12100a);padding:14px 0;position:relative}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:marq 26s linear infinite;font-family:Georgia,serif;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.marquee:hover .track{animation-play-state:paused}
+.marquee .track span{white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* hero particles + shimmer */
+.hero .particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero .particles i{position:absolute;bottom:-10px;border-radius:50%;background:radial-gradient(circle,#ffe9b0,rgba(201,162,75,.0) 70%);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}12%{opacity:.85}100%{transform:translateY(-105vh) scale(.4);opacity:0}}
+.shimmer{background:linear-gradient(100deg,#f5e3b3 20%,#fff7dd 40%,var(--gold) 55%,#f5e3b3 75%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 4.5s linear infinite}
+@keyframes shim{to{background-position:-220% center}}
+/* tilt cards + shine sweep */
+.tilt{transform-style:preserve-3d;will-change:transform;position:relative}
+.tilt::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,233,176,.16) 48%,transparent 62%);transform:translateX(-130%);transition:transform .8s;pointer-events:none;border-radius:inherit}
+.tilt:hover::after{transform:translateX(130%)}
+.gal figure img{transition:transform .8s cubic-bezier(.22,1,.36,1),filter .5s}
+.gal figure:hover img{transform:scale(1.12) rotate(.6deg);filter:brightness(1.08)}
+.gal figure{transition:box-shadow .5s,border-color .5s}
+.gal figure:hover{box-shadow:0 20px 46px rgba(0,0,0,.6),0 0 0 1px var(--gold)}
+/* cursor glow */
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(201,162,75,.13),transparent 65%);transform:translate(-50%,-50%);z-index:1;left:-500px;top:-500px}
+@media(hover:none){#glow{display:none}}
+/* ornament grow */
+.orn span{display:inline-block;animation:ornspin 7s linear infinite}
+@keyframes ornspin{to{transform:rotate(360deg)}}
+h2 .w{display:inline-block;opacity:0;transform:translateY(16px) rotate(2deg);transition:all .7s cubic-bezier(.22,1,.36,1)}
+h2.in .w{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}[data-anim]{opacity:1;transform:none}}
+</style></head><body><div id="preloader"><div class="pring"></div><div class="ptxt">A.Dot Clothe House</div></div><div id="scrollbar"></div><div id="glow"></div>
 <div id="pre"><div class="mono">A.</div><div style="color:var(--mut)">A.Dot Clothe House</div></div>
 
 <div id="publicView">
@@ -261,6 +306,33 @@ let dragX=null,baseRot=0;
 ring.addEventListener('pointerdown',e=>{dragX=e.clientX;ring.classList.add('paused')});
 window.addEventListener('pointermove',e=>{if(dragX===null)return;const dx=e.clientX-dragX;ring.style.transform=`rotateX(-8deg) rotateY(${baseRot+dx*0.4}deg)`});
 window.addEventListener('pointerup',e=>{if(dragX===null)return;baseRot+=(e.clientX-dragX)*0.4;dragX=null;ring.style.transform='';ring.classList.remove('paused')});
+/* ===== Animation system ===== */
+setTimeout(()=>$('preloader').classList.add('done'),700);
+addEventListener('scroll',()=>{const d=document.documentElement;const p=d.scrollTop/(d.scrollHeight-d.clientHeight||1);$('scrollbar').style.width=(p*100)+'%';
+const hb=document.querySelector('.hero-bg');if(hb&&d.scrollTop<innerHeight)hb.style.transform=`translateY(${d.scrollTop*0.28}px) scale(1.06)`;},{passive:true});
+addEventListener('mousemove',e=>{const g=$('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+/* stagger-tag grid children */
+const VARIANTS=['up','zoom','flip','left','right'];
+document.querySelectorAll('.grid,.gal,.vidgrid,.stats,.steps').forEach(g=>{[...g.children].forEach((c,i)=>{c.dataset.anim=VARIANTS[i%3];c.style.transitionDelay=(i%6*0.09)+'s'})});
+document.querySelectorAll('.shop-card,.card,.vidbox,.stat').forEach((c,i)=>{if(!c.dataset.anim){c.dataset.anim=VARIANTS[i%5];c.style.transitionDelay=(i%4*0.08)+'s'}});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('[data-anim]').forEach(el=>io2.observe(el));
+/* kinetic headings: split words */
+document.querySelectorAll('h2').forEach(h2=>{const t=h2.textContent;if(!t.trim())return;h2.innerHTML=t.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${i*0.07}s">${esc(w)}</span>`).join(' ');io2.observe(h2)});
+/* tilt on cards */
+document.querySelectorAll('.shop-card,.card,.vidbox,.gal figure').forEach(c=>{c.classList.add('tilt');
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+c.addEventListener('mouseleave',()=>c.style.transform='')});
+/* magnetic buttons */
+document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+/* hero particles */
+const pc=$('particles');if(pc){for(let i=0;i<26;i++){const s=document.createElement('i');const sz=3+Math.random()*7;s.style.width=s.style.height=sz+'px';s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*9)+'s';s.style.animationDelay=(Math.random()*8)+'s';pc.appendChild(s)}}
+/* marquee content */
+const words=['Shalwar Kameez','Pathan Suits','Premium Fabrics','Master Tailoring','Boski','Khaddar','Wash & Wear','Sherwani Collar','Custom Naap','A.Dot Clothe House'];
+$('marqTrack').innerHTML=(words.concat(words)).map(w=>`<span>✦ ${w}</span>`).join('');
+/* gold shimmer on hero title */
+const ht=document.querySelector('.hero h1');if(ht)ht.classList.add('shimmer');
+
 $('addrTxt').innerHTML=`<b>${L.address}:</b> ${esc(S.address)}<br><b>${L.phone}:</b> ${esc(S.phone)}<br><b>${L.timings}:</b> ${esc(S.timings)}`;
 $('footAddr').textContent=S.address;$('footPhone').textContent=S.phone;$('footTime').textContent=S.timings;$('footWa').href='https://wa.me/'+S.whatsapp;$('footCall').href='tel:'+S.phone;
 const wa='https://wa.me/'+S.whatsapp;$('fabWa').href=wa;$('waBtn2').href=wa;$('waOrder').href=wa;$('callBtn').href='tel:'+S.phone;$('callBtn').textContent=L.call}
