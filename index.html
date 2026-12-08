@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A.Dot Clothe House — Cloth & Tailor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#0a0a0c;--panel:#131316;--panel2:#1a1a1f;--gold:#c9a24b;--gold2:#e8c877;--txt:#f3efe6;--mut:#a49f92;--line:rgba(201,162,75,.25);--ok:#3ecf8e;--bad:#ff6b6b}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}a{color:inherit;text-decoration:none}
+#pre{position:fixed;inset:0;background:#000;z-index:99;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;transition:opacity .6s}
+#pre .mono{font-family:'Playfair Display',serif;font-size:80px;color:var(--gold);animation:pulse 1.2s infinite alternate}
+@keyframes pulse{from{opacity:.5;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900}.logo b{color:var(--gold)}
+nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}nav a{font-size:14px;color:var(--mut)}nav a:hover{color:var(--gold2)}
+.btn{background:linear-gradient(135deg,var(--gold),#9a7a2e);color:#111;font-weight:800;border:0;padding:11px 18px;border-radius:999px;cursor:pointer;font-size:14px;display:inline-block}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.btn.small{padding:7px 12px;font-size:13px}.btn.danger{background:var(--bad);color:#fff}.btn.wa{background:#25d366;color:#062b16}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lang button{background:transparent;color:var(--mut);border:0;padding:7px 12px;cursor:pointer;font-weight:700}.lang button.on{background:var(--gold);color:#111}
+#ann{background:linear-gradient(90deg,#8a6d25,var(--gold),#8a6d25);color:#111;text-align:center;font-weight:700;font-size:13px;padding:7px}
+.hero{position:relative;padding:90px 16px 80px;text-align:center;background:radial-gradient(ellipse at 50% -10%,rgba(201,162,75,.25),transparent 60%),linear-gradient(180deg,#141311,#0a0a0c)}
+.hero h1{font-size:clamp(36px,7vw,72px);line-height:1.05;background:linear-gradient(180deg,#fff3d6,var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:620px;margin:18px auto;font-size:17px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:12px 0;background:#0f0e0c}.marq div{display:flex;gap:36px;white-space:nowrap;animation:mq 22s linear infinite;color:var(--gold2);font-family:'Playfair Display',serif;font-size:18px;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{max-width:1200px;margin:auto;padding:60px 16px}section h2{font-size:clamp(26px,4vw,40px);margin-bottom:8px}section .sub{color:var(--mut);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.tile{height:150px}.card .b{padding:14px}.price{color:var(--gold2);font-weight:800}.cat{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #232329;font-size:14px}th{color:var(--gold2);background:var(--panel2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.feat{background:linear-gradient(135deg,#1c180f,#131316);border:1px solid var(--gold);border-radius:16px;padding:22px}
+.mapbox{height:220px;border-radius:16px;border:1px dashed var(--gold);display:flex;align-items:center;justify-content:center;color:var(--mut);background:repeating-linear-gradient(45deg,#121212,#121212 12px,#161410 12px,#161410 24px);text-align:center;padding:16px}
+footer{border-top:1px solid var(--line);padding:30px 16px;text-align:center;color:var(--mut)}footer a{color:var(--gold2);font-weight:700}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;background:#25d366;color:#062b16;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* ADMIN */
+#adminView{display:none;min-height:100vh}.side{position:fixed;left:0;top:0;bottom:0;width:220px;background:#0e0d0b;border-right:1px solid var(--line);padding:18px 12px;overflow:auto}
+.side h3{color:var(--gold);margin-bottom:14px}.side button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--mut);padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600}.side button.on,.side button:hover{background:#1d1a12;color:var(--gold2)}
+.main{margin-left:220px;padding:22px;max-width:1100px}@media(max-width:760px){.side{position:sticky;top:0;width:100%;display:flex;flex-wrap:wrap;gap:4px}.side button{width:auto}.main{margin:0}}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.stat .s{background:linear-gradient(135deg,#1a1710,#131316);border:1px solid var(--line);border-radius:16px;padding:18px}.stat .n{font-size:26px;font-weight:800;color:var(--gold2)}
+input,select,textarea{background:#0d0d10;border:1px solid #2b2b31;color:var(--txt);padding:11px;border-radius:10px;width:100%;font-size:15px}
+label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:var(--panel);padding:16px;border-radius:16px;border:1px solid var(--line);margin:14px 0}
+.bars{display:flex;gap:8px;align-items:flex-end;height:120px;background:var(--panel);padding:14px;border-radius:14px;border:1px solid var(--line)}
+.bars i{flex:1;background:linear-gradient(180deg,var(--gold2),#8a6d25);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bars span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mut)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17351f;border:1px solid var(--ok);color:#d8ffe9;padding:12px 20px;border-radius:999px;z-index:100;display:none;font-weight:700}
+.login{max-width:380px;margin:80px auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+.low{color:var(--bad);font-weight:800}.pill{padding:3px 10px;border-radius:999px;background:#26221a;color:var(--gold2);font-size:12px;font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:30px;border:1px dashed var(--line);border-radius:14px}
+.demo-note{background:#2a2110;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:13px;margin:12px 0}
+</style></head><body>
+<div id="pre"><div class="mono">A.</div><div style="color:var(--mut)">A.Dot Clothe House</div></div>
+
+<div id="publicView">
+<div id="ann"></div>
+<header><div class="hwrap"><a class="logo" href="#">A.<b>Dot</b> Clothe House</a>
+<nav><a href="#collections" data-i="navShop"></a><a href="#tailor" data-i="navTailor"></a><a href="#gallery" data-i="navGallery"></a><a href="#visit" data-i="navVisit"></a></nav>
+<div class="lang"><button id="lEn" onclick="setLang('en')">EN</button><button id="lUr" onclick="setLang('ur')">Roman Urdu</button></div>
+<a class="btn small" href="#admin">Admin</a></div></header>
+
+<div class="hero"><div style="color:var(--gold);letter-spacing:3px;font-size:13px" data-i="heroKick"></div>
+<h1 id="heroTitle"></h1><p id="heroSub"></p>
+<div class="cta"><a class="btn" href="#collections" data-i="ctaShop"></a><a class="btn ghost" href="#tailor" data-i="ctaTailor"></a></div></div>
+
+<div class="marq"><div id="marq"></div></div>
+
+<section id="collections"><h2 data-i="colH"></h2><p class="sub" data-i="colSub"></p><div class="grid" id="prodGrid"></div></section>
+
+<section id="tailor"><div class="two"><div><h2 data-i="tailH"></h2><p class="sub" data-i="tailSub"></p>
+<table><thead><tr><th data-i="thService"></th><th data-i="thRate"></th></tr></thead><tbody id="rateBody"></tbody></table></div>
+<div class="feat"><h3 style="color:var(--gold2);font-size:24px" data-i="naapH"></h3><p style="color:var(--mut);margin:10px 0" data-i="naapP"></p>
+<a class="btn wa" id="waOrder" target="_blank" data-i="waBtn"></a></div></div></section>
+
+<section id="gallery"><h2 data-i="galH"></h2><p class="sub" data-i="galSub"></p><div class="grid" id="galGrid"></div></section>
+
+<section id="visit"><h2 data-i="visitH"></h2><div class="two"><div><p id="addrTxt" style="font-size:17px;line-height:1.7"></p>
+<p style="margin-top:12px"><a class="btn small" id="callBtn"></a> <a class="btn small wa" id="waBtn2" target="_blank">WhatsApp</a></p></div>
+<div class="mapbox" data-i="mapTxt"></div></div></section>
+
+<footer><div class="logo">A.<b>Dot</b> Clothe House</div><p style="margin:8px 0" data-i="footTag"></p>
+<p><span data-i="builtBy"></span> <a href="https://akclnt.com" target="_blank">AKCLNT</a></p>
+<p style="margin-top:8px"><a href="#admin">Admin Login</a></p></footer>
+<a class="fab" id="fabWa" target="_blank">💬</a>
+</div>
+
+<div id="adminView"></div>
+<div id="toast"></div>
+
+<script>
+const KEY='adot_demo_v1';
+const I18N={
+en:{navShop:'Cloth',navTailor:'Tailor',navGallery:'Gallery',navVisit:'Visit Us',heroKick:'CLOTH • TAILORING • STYLE',ctaShop:'Shop Cloth',ctaTailor:'Book Tailoring',colH:'Our Collections',colSub:'Premium unstitched cloth and ready designs — new stock every week.',tailH:'Tailoring & Stitching',tailSub:'Expert stitching for shalwar kameez, Pathan suits and kurtas.',thService:'Service',thRate:'Rate',naapH:'Your measurements, saved forever',naapP:'Give your naap once — we save it. Next time, just tell your name or phone number and your suit is stitched exactly your way. No measuring again.',waBtn:'Order on WhatsApp',galH:'Gallery',galSub:'A look inside our shop and craft.',visitH:'Visit Our Shop',mapTxt:'Google Map will appear here — shop address to be updated',footTag:'Cloth and tailoring under one roof.',builtBy:'Built by',call:'Call',timings:'Timings',address:'Address',phone:'Phone'},
+ur:{navShop:'Kapra',navTailor:'Darzi / Silai',navGallery:'Gallery',navVisit:'Shop Par Aayein',heroKick:'KAPRA • SILAI • STYLE',ctaShop:'Kapra Dekhein',ctaTailor:'Silai Order Karein',colH:'Hamari Collections',colSub:'Behtareen unstitched kapra aur tayyar designs — har hafta naya stock.',tailH:'Silai / Tailoring',tailSub:'Shalwar kameez, Pathan suit aur kurta ki mahir silai.',thService:'Service',thRate:'Rate',naapH:'Aap ka naap, hamesha save',naapP:'Naap ek dafa dein — hum save kar lete hain. Agli dafa bas apna naam ya phone number batayein, suit bilkul aap ke naap ka silega. Dobara naap ki zaroorat nahi.',waBtn:'WhatsApp Par Order Karein',galH:'Gallery',galSub:'Hamari shop aur kaam ki jhalak.',visitH:'Shop Par Aayein',mapTxt:'Google Map yahan aayega — shop ka address jald update hoga',footTag:'Kapra aur silai, ek hi chhat ke neeche.',builtBy:'Built by',call:'Call Karein',timings:'Timings',address:'Address',phone:'Phone'}};
+function seed(){const t=new Date().toISOString().slice(0,10);return{
+settings:{heroTitle:'Dress Like Royalty, Stitched To Perfection',heroSub:'Premium cloth from top brands and master tailoring — shalwar kameez and Pathan suits, made for you.',ann:'New winter collection arrived — visit the shop today!',address:'Main Bazaar — address to be updated',phone:'03XX-XXXXXXX',whatsapp:'923000000000',timings:'Mon–Sat 10am–9pm',tiktok:'',rates:[['Shalwar Kameez Stitching',1500],['Pathan Suit Stitching',2200],['Kurta Stitching',1200],['Alteration',400]]},
+products:[{id:1,name:'Premium Wash & Wear Suit',cat:'Shalwar Kameez',price:2850,hue:45},{id:2,name:'Boski Pathan Suit',cat:'Pathan Suits',price:4200,hue:150},{id:3,name:'Winter Khaddar Suit',cat:'Seasonal',price:3400,hue:25},{id:4,name:'Cotton Unstitched — White',cat:'Shalwar Kameez',price:2200,hue:200},{id:5,name:'Latha Pathan Suit',cat:'Pathan Suits',price:3800,hue:90},{id:6,name:'Summer Lawn Kurta',cat:'Seasonal',price:1950,hue:320}],
+fields:[['Lambai','n'],['Chaati','n'],['Kamar','n'],['Baazu','n'],['Kandha','n'],['Ghera','n'],['Shalwar Lambai','n'],['Pauncha','n'],['Gala/Collar Style','t'],['Cuff Style','t'],['Notes','t']].map((f,i)=>({id:i+1,name:f[0],type:f[1],hidden:false})),
+customers:[{id:1,name:'Ahmed Raza',phone:'03001234567',m:{1:42,2:40,3:36,4:24,5:18,6:24,7:40,8:16,9:'Sherwani collar',10:'Round cuff',11:'Thora dhila rakhein'}},{id:2,name:'Bilal Khan',phone:'03219876543',m:{1:44,2:42,3:38,4:25,5:19,6:26,7:41,8:17,9:'Ban gala',10:'Square cuff',11:''}},{id:3,name:'Usman Tariq',phone:'03335551234',m:{1:41,2:38,3:34,4:23,5:17.5,6:23,7:39,8:15,9:'Gol gala',10:'Round cuff',11:'Pathan style pasand hai'}},{id:4,name:'Hassan Ali',phone:'03457778899',m:{1:43,2:41,3:37,4:24.5,5:18.5,6:25,7:40,8:16,9:'Sherwani collar',10:'Square cuff',11:''}}],
+sales:[{id:1,date:t,item:'Boski Pathan Suit',qty:1,cost:3000,price:4200},{id:2,date:t,item:'Wash & Wear Suit',qty:2,cost:2000,price:2850},{id:3,date:t,item:'Winter Khaddar',qty:1,cost:2400,price:3400},{id:4,date:t,item:'Cotton White Suit',qty:1,cost:1500,price:2200},{id:5,date:t,item:'Latha Suit',qty:1,cost:2700,price:3800}],
+orders:[{id:1,cust:'Ahmed Raza',service:'Pathan Suit Stitching',total:2200,advance:1000,date:t,status:'Stitching'},{id:2,cust:'Bilal Khan',service:'Shalwar Kameez Stitching',total:1500,advance:1500,date:t,status:'Ready'},{id:3,cust:'Usman Tariq',service:'Kurta Stitching',total:1200,advance:500,date:t,status:'Pending'}],
+khata:[{id:1,cust:'Ahmed Raza',type:'Udhaar',amount:1200,date:t,note:'Boski suit baqi'},{id:2,cust:'Ahmed Raza',type:'Payment',amount:500,date:t,note:'Cash'}],
+stock:[{id:1,brand:'Boski',item:'Pathan Suit cloth',qty:12},{id:2,brand:'Khaddar',item:'Winter suit',qty:3},{id:3,brand:'Wash & Wear',item:'Suit',qty:20},{id:4,brand:'Latha',item:'Suit',qty:2},{id:5,brand:'Cotton',item:'White suit',qty:15}],
+expenses:[{id:1,date:t,note:'Chai / refreshment',amount:300},{id:2,date:t,note:'Transport',amount:500}]}}
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){DB=seed()}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+let lang=localStorage.getItem('adot_lang')||'en';
+let user=JSON.parse(localStorage.getItem('adot_user')||'null');
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rs=n=>'Rs. '+Number(n||0).toLocaleString('en-PK');
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function setLang(l){lang=l;localStorage.setItem('adot_lang',l);renderPublic()}
+function renderPublic(){const L=I18N[lang],S=DB.settings;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]||'');
+$('lEn').className=lang=='en'?'on':'';$('lUr').className=lang=='ur'?'on':'';
+$('ann').textContent=S.ann;$('heroTitle').textContent=S.heroTitle;$('heroSub').textContent=S.heroSub;
+const mq=['A.Dot Clothe House','Shalwar Kameez','Pathan Suits','Master Tailoring','Premium Brands','Naap Save System'];$('marq').innerHTML=[...mq,...mq].map(x=>`<span>✦ ${x}</span>`).join('');
+$('prodGrid').innerHTML=DB.products.map(p=>`<div class="card"><div class="tile" style="background:linear-gradient(135deg,hsl(${p.hue||45},45%,22%),hsl(${p.hue||45},60%,40%),#111)"></div><div class="b"><div class="cat">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div></div></div>`).join('')||'<div class="empty">No products yet</div>';
+$('rateBody').innerHTML=S.rates.map(r=>`<tr><td>${esc(r[0])}</td><td class="price">${rs(r[1])}</td></tr>`).join('');
+$('galGrid').innerHTML=DB.products.slice(0,6).map((p,i)=>`<div class="card"><div class="tile" style="height:170px;background:repeating-linear-gradient(${i*30}deg,hsl(${p.hue||45},40%,18%),hsl(${p.hue||45},40%,18%) 10px,hsl(${p.hue||45},55%,32%) 10px,hsl(${p.hue||45},55%,32%) 20px)"></div><div class="b"><b>${esc(p.name)}</b></div></div>`).join('');
+$('addrTxt').innerHTML=`<b>${L.address}:</b> ${esc(S.address)}<br><b>${L.phone}:</b> ${esc(S.phone)}<br><b>${L.timings}:</b> ${esc(S.timings)}`;
+const wa='https://wa.me/'+S.whatsapp;$('fabWa').href=wa;$('waBtn2').href=wa;$('waOrder').href=wa;$('callBtn').href='tel:'+S.phone;$('callBtn').textContent=L.call}
+function route(){if(location.hash=='#admin'){$('publicView').style.display='none';$('adminView').style.display='block';renderAdmin()}else{$('publicView').style.display='block';$('adminView').style.display='none';renderPublic()}}
+addEventListener('hashchange',route);
+/* ADMIN */
+let tab='dash';
+function renderAdmin(){const A=$('adminView');
+if(!user){A.innerHTML=`<div class="login"><h2 style="color:var(--gold2)">Admin Login</h2><p style="color:var(--mut);margin:8px 0">A.Dot Clothe House — Demo Admin</p>
+<label>Username</label><input id="lu"><label>Password</label><input id="lp" type="password">
+<button class="btn" style="width:100%;margin-top:14px" onclick="doLogin()">Login</button>
+<div class="demo-note">DEMO login — Owner: <b>owner / adot123</b> · Staff: <b>staff / staff123</b><br>Ye demo hai — data isi browser mein save hota hai.</div>
+<p style="margin-top:10px"><a href="#" onclick="location.hash='';return false">← Website par wapas</a></p></div>`;return}
+const tabs=[['dash','Dashboard'],['sales','Roz ka Hisaab'],['naap','Naap / Customers'],['orders','Tailor Orders'],['khata','Khata'],['stock','Stock'],['exp','Kharchay'],['reports','Reports / Excel'],['content','Website Content'],['fields','Naap Fields'],['settings','Settings']];
+A.innerHTML=`<div class="side"><h3>A.Dot Admin</h3><div style="color:var(--mut);font-size:13px;margin-bottom:8px">${user.role=='owner'?'👑 Owner':'👤 Staff'} · Demo data</div>${tabs.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';renderAdmin()">${t[1]}</button>`).join('')}
+<button onclick="location.hash=''">🌐 Website Dekhein</button><button onclick="user=null;localStorage.removeItem('adot_user');renderAdmin()">Logout</button></div><div class="main" id="amain"></div>`;
+const M=$('amain'),t=new Date().toISOString().slice(0,10),own=user.role=='owner';
+const todaySales=DB.sales.filter(s=>s.date==t),saleTot=todaySales.reduce((a,s)=>a+s.price*s.qty,0),profTot=todaySales.reduce((a,s)=>a+(s.price-s.cost)*s.qty,0);
+const pend=DB.orders.filter(o=>o.status!='Delivered').length;
+const udh={};DB.khata.forEach(k=>udh[k.cust]=(udh[k.cust]||0)+(k.type=='Udhaar'?k.amount:-k.amount));const udhTot=Object.values(udh).reduce((a,b)=>a+b,0);
+if(tab=='dash'){const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5).toISOString().slice(0,10);return{v:DB.sales.filter(s=>s.date==d).reduce((a,s)=>a+s.price*s.qty,0),d:d.slice(5)}});const mx=Math.max(...days.map(d=>d.v),1);
+M.innerHTML=`<h2>Dashboard</h2><div class="demo-note">Ye DEMO hai — data isi browser (localStorage) mein save hota hai. Asal version mein data server par hoga.</div>
+<div class="stat"><div class="s"><div>Aaj ki Sale</div><div class="n">${rs(saleTot)}</div></div>${own?`<div class="s"><div>Aaj ka Profit</div><div class="n">${rs(profTot)}</div></div>`:''}<div class="s"><div>Pending Orders</div><div class="n">${pend}</div></div><div class="s"><div>Total Udhaar</div><div class="n">${rs(udhTot)}</div></div></div>
+<h3 style="margin:14px 0 8px">Last 7 Days Sales</h3><div class="bars">${days.map(d=>`<i style="height:${Math.max(4,d.v/mx*100)}%"><span>${d.d}</span></i>`).join('')}</div>`}
+if(tab=='sales'){M.innerHTML=`<h2>Roz ka Hisaab (Sales)</h2><div class="form">
+<div><label>Date</label><input type="date" id="sDate" value="${t}"></div><div><label>Item / Brand</label><input id="sItem"></div><div><label>Qty</label><input type="number" id="sQty" value="1"></div>${own?`<div><label>Cost Price</label><input type="number" id="sCost"></div>`:''}<div><label>Sale Price</label><input type="number" id="sPrice"></div>
+<div style="align-self:end"><button class="btn" onclick="addSale()">Sale Add Karein</button></div></div>
+<table><tr><th>Date</th><th>Item</th><th>Qty</th>${own?'<th>Cost</th>':''}<th>Sale</th>${own?'<th>Profit</th>':''}<th></th></tr>
+${DB.sales.map(s=>`<tr><td>${s.date}</td><td>${esc(s.item)}</td><td>${s.qty}</td>${own?`<td>${rs(s.cost)}</td>`:''}<td>${rs(s.price*s.qty)}</td>${own?`<td class="price">${rs((s.price-s.cost)*s.qty)}</td>`:''}<td>${own?`<button class="btn small danger" onclick="del('sales',${s.id})">Delete</button>`:''}</td></tr>`).join('')}</table>
+<p style="margin-top:10px">Aaj total sale: <b class="price">${rs(saleTot)}</b>${own?` · profit <b class="price">${rs(profTot)}</b>`:''}</p>`}
+if(tab=='naap'){M.innerHTML=`<h2>Naap / Customers</h2><input placeholder="🔍 Naam ya phone number search karein..." oninput="naapSearch(this.value)" style="margin:12px 0">
+<div class="form"><div><label>Customer Naam</label><input id="cName"></div><div><label>Phone</label><input id="cPhone"></div>
+${DB.fields.filter(f=>!f.hidden).map(f=>`<div><label>${esc(f.name)}</label><input id="mf_${f.id}" type="${f.type=='n'?'number':'text'}"></div>`).join('')}
+<div style="align-self:end"><button class="btn" onclick="addCust()">Customer + Naap Save</button></div></div><div id="custList"></div>`;naapSearch('')}
+if(tab=='orders'){M.innerHTML=`<h2>Tailor Orders</h2><div class="form"><div><label>Customer</label><input id="oCust" list="cl"><datalist id="cl">${DB.customers.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist></div>
+<div><label>Service</label><input id="oSvc"></div><div><label>Total</label><input type="number" id="oTot"></div><div><label>Advance</label><input type="number" id="oAdv" value="0"></div><div><label>Delivery Date</label><input type="date" id="oDate" value="${t}"></div>
+<div style="align-self:end"><button class="btn" onclick="addOrder()">Order Add</button></div></div>
+<div style="margin:10px 0">${['All','Pending','Stitching','Ready','Delivered'].map(s=>`<button class="btn small ghost" onclick="ordFilter('${s}')">${s}</button>`).join(' ')}</div><div id="ordList"></div>`;ordFilter('All')}
+if(tab=='khata'){M.innerHTML=`<h2>Khata (Udhaar)</h2><div class="form"><div><label>Customer</label><input id="kCust"></div><div><label>Type</label><select id="kType"><option>Udhaar</option><option>Payment</option></select></div><div><label>Amount</label><input type="number" id="kAmt"></div><div><label>Note</label><input id="kNote"></div><div style="align-self:end"><button class="btn" onclick="addKhata()">Entry Add</button></div></div>
+<table><tr><th>Customer</th><th>Baqi Udhaar</th></tr>${Object.entries(udh).map(([c,v])=>`<tr><td>${esc(c)}</td><td class="${v>0?'low':''}">${rs(v)}</td></tr>`).join('')}</table>
+<h3 style="margin:14px 0 8px">Entries</h3><table><tr><th>Date</th><th>Customer</th><th>Type</th><th>Amount</th><th>Note</th></tr>${DB.khata.map(k=>`<tr><td>${k.date}</td><td>${esc(k.cust)}</td><td>${k.type}</td><td>${rs(k.amount)}</td><td>${esc(k.note)}</td></tr>`).join('')}</table>`}
+if(tab=='stock'){M.innerHTML=`<h2>Stock</h2><div class="form"><div><label>Brand</label><input id="stBrand"></div><div><label>Item</label><input id="stItem"></div><div><label>Qty</label><input type="number" id="stQty"></div><div style="align-self:end"><button class="btn" onclick="addStock()">Stock Add</button></div></div>
+<table><tr><th>Brand</th><th>Item</th><th>Qty</th><th>+/-</th></tr>${DB.stock.map(s=>`<tr><td>${esc(s.brand)}</td><td>${esc(s.item)}</td><td class="${s.qty<=3?'low':''}">${s.qty}${s.qty<=3?' ⚠ Low':''}</td><td><button class="btn small ghost" onclick="adjStock(${s.id},1)">+</button> <button class="btn small ghost" onclick="adjStock(${s.id},-1)">−</button></td></tr>`).join('')}</table>`}
+if(tab=='exp'){M.innerHTML=`<h2>Kharchay (Expenses)</h2><div class="form"><div><label>Date</label><input type="date" id="eDate" value="${t}"></div><div><label>Note</label><input id="eNote"></div><div><label>Amount</label><input type="number" id="eAmt"></div><div style="align-self:end"><button class="btn" onclick="addExp()">Kharcha Add</button></div></div>
+<table><tr><th>Date</th><th>Note</th><th>Amount</th></tr>${DB.expenses.map(e=>`<tr><td>${e.date}</td><td>${esc(e.note)}</td><td>${rs(e.amount)}</td></tr>`).join('')}</table><p style="margin-top:8px">Total: <b>${rs(DB.expenses.reduce((a,e)=>a+e.amount,0))}</b></p>`}
+if(tab=='reports'){M.innerHTML=`<h2>Reports — Excel Download</h2><div class="form"><div><label>Hisaab Range</label><select id="rRange"><option value="today">Aaj</option><option value="week">Is Hafta</option><option value="month">Is Mahina</option><option value="all">Sab</option></select></div>
+<div style="align-self:end"><button class="btn" onclick="xlSales()">📥 Hisaab Excel</button></div></div>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="xlCust()">📥 Customers + Naap Excel</button><button class="btn ghost" onclick="xlOrders()">📥 Orders Excel</button><button class="btn ghost" onclick="xlKhata()">📥 Khata Excel</button></p>`}
+if(tab=='content'){const S=DB.settings;M.innerHTML=`<h2>Website Content</h2><div class="form">
+<div><label>Hero Headline</label><input id="wTitle" value="${esc(S.heroTitle)}"></div><div><label>Hero Subtext</label><input id="wSub" value="${esc(S.heroSub)}"></div><div><label>Announcement</label><input id="wAnn" value="${esc(S.ann)}"></div>
+<div><label>Address</label><input id="wAddr" value="${esc(S.address)}"></div><div><label>Phone</label><input id="wPhone" value="${esc(S.phone)}"></div><div><label>WhatsApp (923…)</label><input id="wWa" value="${esc(S.whatsapp)}"></div><div><label>Timings</label><input id="wTime" value="${esc(S.timings)}"></div><div><label>TikTok Link</label><input id="wTik" value="${esc(S.tiktok)}"></div>
+<div style="align-self:end"><button class="btn" onclick="saveContent()">Save Karein</button></div></div>
+<h3 style="margin:16px 0 8px">Silai Rates</h3>${S.rates.map((r,i)=>`<div style="display:flex;gap:8px;margin:6px 0"><input value="${esc(r[0])}" onchange="DB.settings.rates[${i}][0]=this.value;save()"><input type="number" value="${r[1]}" onchange="DB.settings.rates[${i}][1]=+this.value;save()"></div>`).join('')}
+<button class="btn small ghost" onclick="DB.settings.rates.push(['New Service',0]);save();renderAdmin()">+ Rate Add</button>
+<h3 style="margin:16px 0 8px">Products (Collections)</h3><div class="form"><div><label>Naam</label><input id="pName"></div><div><label>Category</label><input id="pCat" value="Shalwar Kameez"></div><div><label>Price</label><input type="number" id="pPrice"></div><div style="align-self:end"><button class="btn" onclick="addProd()">Product Add</button></div></div>
+<table><tr><th>Naam</th><th>Category</th><th>Price</th><th></th></tr>${DB.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${rs(p.price)}</td><td>${own?`<button class="btn small danger" onclick="del('products',${p.id})">Delete</button>`:''}</td></tr>`).join('')}</table>`}
+if(tab=='fields'){M.innerHTML=`<h2>Naap Fields Settings</h2><p style="color:var(--mut);margin:8px 0">Field ka naam badalne se purana save naap mehfooz rehta hai. Naya field har customer ke form mein aa jayega.</p>
+<div class="form"><div><label>Naya Field Naam</label><input id="fName"></div><div><label>Type</label><select id="fType"><option value="n">Number (inches)</option><option value="t">Text / Style</option></select></div><div style="align-self:end"><button class="btn" onclick="addField()">Field Add</button></div></div>
+<table><tr><th>Field</th><th>Type</th><th>Order</th><th>Hide/Show</th><th></th></tr>${DB.fields.map((f,i)=>`<tr><td><input value="${esc(f.name)}" onchange="DB.fields[${i}].name=this.value;save();toast('Save ho gaya ✓')"></td><td>${f.type=='n'?'Number':'Text'}</td>
+<td><button class="btn small ghost" onclick="moveF(${i},-1)">↑</button> <button class="btn small ghost" onclick="moveF(${i},1)">↓</button></td>
+<td><button class="btn small ghost" onclick="DB.fields[${i}].hidden=!DB.fields[${i}].hidden;save();renderAdmin()">${f.hidden?'Show':'Hide'}</button></td>
+<td>${own?`<button class="btn small danger" onclick="if(confirm('Field delete karein?')){DB.fields.splice(${i},1);save();renderAdmin()}">Delete</button>`:''}</td></tr>`).join('')}</table>`}
+if(tab=='settings'){M.innerHTML=`<h2>Settings</h2><div class="demo-note">Ye demo hai — data isi browser mein hai. Doosre phone/computer par ye data nazar nahi aayega.</div>
+<p><button class="btn danger" onclick="if(confirm('Demo data reset karein?')){DB=seed();save();renderAdmin();toast('Demo data reset ho gaya ✓')}">Reset Demo Data</button></p>
+<p style="margin-top:14px;color:var(--mut)">Demo logins — Owner: owner / adot123 · Staff: staff / staff123 (staff ko profit/cost nahi dikhta)</p>`}
+}
+function doLogin(){const u=$('lu').value.trim(),p=$('lp').value;
+if(u=='owner'&&p=='adot123')user={role:'owner'};else if(u=='staff'&&p=='staff123')user={role:'staff'};else{alert('Galat username/password');return}
+localStorage.setItem('adot_user',JSON.stringify(user));renderAdmin();toast('Login ho gaya ✓')}
+function del(coll,id){if(!confirm('Pakka delete karein?'))return;DB[coll]=DB[coll].filter(x=>x.id!=id);save();renderAdmin();toast('Delete ho gaya ✓')}
+const nid=c=>Math.max(0,...DB[c].map(x=>x.id))+1;
+function addSale(){const own=user.role=='owner';DB.sales.push({id:nid('sales'),date:$('sDate').value,item:$('sItem').value,qty:+$('sQty').value||1,cost:own?+$('sCost').value||0:0,price:+$('sPrice').value||0});save();renderAdmin();toast('Save ho gaya ✓')}
+function naapSearch(q){q=q.toLowerCase();const list=DB.customers.filter(c=>c.name.toLowerCase().includes(q)||c.phone.includes(q));
+$('custList').innerHTML=list.length?list.map(c=>`<div class="feat" style="margin:10px 0"><b style="font-size:18px">${esc(c.name)}</b> · ${esc(c.phone)}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px">${DB.fields.filter(f=>!f.hidden).map(f=>`<div><label>${esc(f.name)}</label><input value="${esc(c.m[f.id]??'')}" onchange="setMeas(${c.id},${f.id},this.value)"></div>`).join('')}</div></div>`).join(''):'<div class="empty">Koi customer nahi mila — upar se naya customer add karein.</div>'}
+function setMeas(cid,fid,v){DB.customers.find(c=>c.id==cid).m[fid]=v;save();toast('Naap save ho gaya ✓')}
+function addCust(){const m={};DB.fields.filter(f=>!f.hidden).forEach(f=>m[f.id]=$('mf_'+f.id).value);DB.customers.push({id:nid('customers'),name:$('cName').value,phone:$('cPhone').value,m});save();renderAdmin();toast('Save ho gaya ✓')}
+function ordFilter(s){const list=DB.orders.filter(o=>s=='All'||o.status==s);
+$('ordList').innerHTML=list.length?`<table><tr><th>Customer</th><th>Service</th><th>Total</th><th>Advance</th><th>Baqi</th><th>Delivery</th><th>Status</th></tr>${list.map(o=>`<tr><td>${esc(o.cust)}</td><td>${esc(o.service)}</td><td>${rs(o.total)}</td><td>${rs(o.advance)}</td><td class="price">${rs(o.total-o.advance)}</td><td>${o.date}</td><td><select onchange="setStatus(${o.id},this.value)">${['Pending','Stitching','Ready','Delivered'].map(x=>`<option ${x==o.status?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</table>`:'<div class="empty">Is status mein koi order nahi.</div>'}
+function setStatus(id,v){DB.orders.find(o=>o.id==id).status=v;save();toast('Status update ho gaya ✓')}
+function addOrder(){DB.orders.push({id:nid('orders'),cust:$('oCust').value,service:$('oSvc').value,total:+$('oTot').value||0,advance:+$('oAdv').value||0,date:$('oDate').value,status:'Pending'});save();renderAdmin();toast('Save ho gaya ✓')}
+function addKhata(){DB.khata.push({id:nid('khata'),cust:$('kCust').value,type:$('kType').value,amount:+$('kAmt').value||0,note:$('kNote').value,date:new Date().toISOString().slice(0,10)});save();renderAdmin();toast('Save ho gaya ✓')}
+function addStock(){DB.stock.push({id:nid('stock'),brand:$('stBrand').value,item:$('stItem').value,qty:+$('stQty').value||0});save();renderAdmin();toast('Save ho gaya ✓')}
+function adjStock(id,d){const s=DB.stock.find(x=>x.id==id);s.qty=Math.max(0,s.qty+d);save();renderAdmin()}
+function addExp(){DB.expenses.push({id:nid('expenses'),date:$('eDate').value,note:$('eNote').value,amount:+$('eAmt').value||0});save();renderAdmin();toast('Save ho gaya ✓')}
+function saveContent(){const S=DB.settings;S.heroTitle=$('wTitle').value;S.heroSub=$('wSub').value;S.ann=$('wAnn').value;S.address=$('wAddr').value;S.phone=$('wPhone').value;S.whatsapp=$('wWa').value;S.timings=$('wTime').value;S.tiktok=$('wTik').value;save();toast('Save ho gaya ✓ — website update ho gayi')}
+function addProd(){DB.products.push({id:nid('products'),name:$('pName').value,cat:$('pCat').value,price:+$('pPrice').value||0,hue:Math.floor(Math.random()*360)});save();renderAdmin();toast('Save ho gaya ✓')}
+function addField(){DB.fields.push({id:Math.max(0,...DB.fields.map(f=>f.id))+1,name:$('fName').value,type:$('fType').value,hidden:false});save();renderAdmin();toast('Save ho gaya ✓')}
+function moveF(i,d){const j=i+d;if(j<0||j>=DB.fields.length)return;[DB.fields[i],DB.fields[j]]=[DB.fields[j],DB.fields[i]];save();renderAdmin()}
+/* EXCEL */
+function xl(name,rows){const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Sheet1');XLSX.writeFile(wb,name+'.xlsx');toast('Excel download ho gaya ✓')}
+function xlSales(){const r=$('rRange').value,now=Date.now();const f=DB.sales.filter(s=>r=='all'||(r=='today'&&s.date==new Date().toISOString().slice(0,10))||(r=='week'&&now-new Date(s.date)<7*864e5)||(r=='month'&&now-new Date(s.date)<30*864e5));
+const rows=[['A.Dot Clothe House — Hisaab Report'],['Date','Item','Qty','Cost','Sale','Profit'],...f.map(s=>[s.date,s.item,s.qty,s.cost,s.price*s.qty,(s.price-s.cost)*s.qty])];
+rows.push(['','','','TOTAL',f.reduce((a,s)=>a+s.price*s.qty,0),f.reduce((a,s)=>a+(s.price-s.cost)*s.qty,0)]);xl('adot-hisaab',rows)}
+function xlCust(){const fs=DB.fields.filter(f=>!f.hidden);xl('adot-customers-naap',[['Name','Phone',...fs.map(f=>f.name)],...DB.customers.map(c=>[c.name,c.phone,...fs.map(f=>c.m[f.id]??'')])])}
+function xlOrders(){xl('adot-orders',[['Customer','Service','Total','Advance','Balance','Delivery','Status'],...DB.orders.map(o=>[o.cust,o.service,o.total,o.advance,o.total-o.advance,o.date,o.status])])}
+function xlKhata(){xl('adot-khata',[['Date','Customer','Type','Amount','Note'],...DB.khata.map(k=>[k.date,k.cust,k.type,k.amount,k.note])])}
+save();route();setTimeout(()=>{const p=$('pre');p.style.opacity=0;setTimeout(()=>p.remove(),650)},900);
+</script></body></html>
