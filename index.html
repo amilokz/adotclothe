@@ -50,13 +50,41 @@ label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}.form{displ
 .low{color:var(--bad);font-weight:800}.pill{padding:3px 10px;border-radius:999px;background:#26221a;color:var(--gold2);font-size:12px;font-weight:700}
 .empty{text-align:center;color:var(--mut);padding:30px;border:1px dashed var(--line);border-radius:14px}
 .demo-note{background:#2a2110;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:13px;margin:12px 0}
+
+/* --- Real photos + animations --- */
+.hero{overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url('assets/shop-interior.jpg') center/cover;opacity:.34;animation:kb 18s ease-in-out infinite alternate}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.55),rgba(10,10,12,.88))}
+.hero>*{position:relative;z-index:2}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.card img.ph{width:100%;height:210px;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover img.ph{transform:scale(1.07)}
+.tilewrap{overflow:hidden}
+.logoimg{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.tiktok-sec{background:linear-gradient(135deg,#161310,#0d0d10);border-block:1px solid var(--line)}
+.stats3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+.stats3 .st{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stats3 .n{font-size:30px;font-weight:800;color:var(--gold2);font-family:'Playfair Display',serif}
+.stats3 .l{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.vidcard{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.vidcard img{width:100%;height:280px;object-fit:cover;display:block;transition:transform .6s ease}
+.vidcard:hover img{transform:scale(1.06)}
+.vidcard .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
+.vidcard .play span{width:56px;height:56px;border-radius:50%;background:rgba(201,162,75,.92);color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.vidcard .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-weight:700;font-size:14px;text-shadow:0 2px 8px #000}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.25),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:130%}}
+.mapframe{width:100%;height:260px;border:1px solid var(--gold);border-radius:16px}
 </style></head><body>
 <div id="pre"><div class="mono">A.</div><div style="color:var(--mut)">A.Dot Clothe House</div></div>
 
 <div id="publicView">
 <div id="ann"></div>
-<header><div class="hwrap"><a class="logo" href="#">A.<b>Dot</b> Clothe House</a>
-<nav><a href="#collections" data-i="navShop"></a><a href="#tailor" data-i="navTailor"></a><a href="#gallery" data-i="navGallery"></a><a href="#visit" data-i="navVisit"></a></nav>
+<header><div class="hwrap"><a class="logo" href="#" style="display:flex;align-items:center;gap:10px"><img class="logoimg" src="assets/logo.jpg" alt="A.Dot logo">A.<b>Dot</b> Clothe House</a>
+<nav><a href="#collections" data-i="navShop"></a><a href="#tailor" data-i="navTailor"></a><a href="#gallery" data-i="navGallery"></a><a href="#tiktok" data-i="navTikTok"></a><a href="#visit" data-i="navVisit"></a></nav>
 <div class="lang"><button id="lEn" onclick="setLang('en')">EN</button><button id="lUr" onclick="setLang('ur')">Roman Urdu</button></div>
 <a class="btn small" href="#admin">Admin</a></div></header>
 
@@ -75,9 +103,19 @@ label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}.form{displ
 
 <section id="gallery"><h2 data-i="galH"></h2><p class="sub" data-i="galSub"></p><div class="grid" id="galGrid"></div></section>
 
+
+<section id="tiktok" class="tiktok-sec"><h2 data-i="ttH"></h2><p class="sub" data-i="ttSub"></p>
+<div class="stats3">
+<div class="st"><div class="n"><span class="count" data-to="6182">0</span></div><div class="l" data-i="ttFollowers"></div></div>
+<div class="st"><div class="n"><span class="count" data-to="94900">0</span></div><div class="l" data-i="ttLikes"></div></div>
+<div class="st"><div class="n"><span class="count" data-to="127">0</span></div><div class="l" data-i="ttVideos"></div></div>
+</div>
+<div class="grid" id="ttGrid"></div>
+<p style="text-align:center;margin-top:22px"><a class="btn shine" href="https://www.tiktok.com/@a.dotclothhouse" target="_blank" data-i="ttFollow"></a></p></section>
+
 <section id="visit"><h2 data-i="visitH"></h2><div class="two"><div><p id="addrTxt" style="font-size:17px;line-height:1.7"></p>
 <p style="margin-top:12px"><a class="btn small" id="callBtn"></a> <a class="btn small wa" id="waBtn2" target="_blank">WhatsApp</a></p></div>
-<div class="mapbox" data-i="mapTxt"></div></div></section>
+<iframe class="mapframe" loading="lazy" src="https://maps.google.com/maps?q=Al-Syed%20Market%20Kalaya%20Road%20Kacha%20Paka%20Chowk%20Dilsher%20Hotel&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe></div></section>
 
 <footer><div class="logo">A.<b>Dot</b> Clothe House</div><p style="margin:8px 0" data-i="footTag"></p>
 <p><span data-i="builtBy"></span> <a href="https://akclnt.com" target="_blank">AKCLNT</a></p>
@@ -89,12 +127,12 @@ label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}.form{displ
 <div id="toast"></div>
 
 <script>
-const KEY='adot_demo_v1';
+const KEY='adot_demo_v2';
 const I18N={
-en:{navShop:'Cloth',navTailor:'Tailor',navGallery:'Gallery',navVisit:'Visit Us',heroKick:'CLOTH • TAILORING • STYLE',ctaShop:'Shop Cloth',ctaTailor:'Book Tailoring',colH:'Our Collections',colSub:'Premium unstitched cloth and ready designs — new stock every week.',tailH:'Tailoring & Stitching',tailSub:'Expert stitching for shalwar kameez, Pathan suits and kurtas.',thService:'Service',thRate:'Rate',naapH:'Your measurements, saved forever',naapP:'Give your naap once — we save it. Next time, just tell your name or phone number and your suit is stitched exactly your way. No measuring again.',waBtn:'Order on WhatsApp',galH:'Gallery',galSub:'A look inside our shop and craft.',visitH:'Visit Our Shop',mapTxt:'Google Map will appear here — shop address to be updated',footTag:'Cloth and tailoring under one roof.',builtBy:'Built by',call:'Call',timings:'Timings',address:'Address',phone:'Phone'},
-ur:{navShop:'Kapra',navTailor:'Darzi / Silai',navGallery:'Gallery',navVisit:'Shop Par Aayein',heroKick:'KAPRA • SILAI • STYLE',ctaShop:'Kapra Dekhein',ctaTailor:'Silai Order Karein',colH:'Hamari Collections',colSub:'Behtareen unstitched kapra aur tayyar designs — har hafta naya stock.',tailH:'Silai / Tailoring',tailSub:'Shalwar kameez, Pathan suit aur kurta ki mahir silai.',thService:'Service',thRate:'Rate',naapH:'Aap ka naap, hamesha save',naapP:'Naap ek dafa dein — hum save kar lete hain. Agli dafa bas apna naam ya phone number batayein, suit bilkul aap ke naap ka silega. Dobara naap ki zaroorat nahi.',waBtn:'WhatsApp Par Order Karein',galH:'Gallery',galSub:'Hamari shop aur kaam ki jhalak.',visitH:'Shop Par Aayein',mapTxt:'Google Map yahan aayega — shop ka address jald update hoga',footTag:'Kapra aur silai, ek hi chhat ke neeche.',builtBy:'Built by',call:'Call Karein',timings:'Timings',address:'Address',phone:'Phone'}};
+en:{navShop:'Cloth',navTailor:'Tailor',navGallery:'Gallery',navVisit:'Visit Us',heroKick:'CLOTH • TAILORING • STYLE',ctaShop:'Shop Cloth',ctaTailor:'Book Tailoring',colH:'Our Collections',colSub:'Premium unstitched cloth and ready designs — new stock every week.',tailH:'Tailoring & Stitching',tailSub:'Expert stitching for shalwar kameez, Pathan suits and kurtas.',thService:'Service',thRate:'Rate',naapH:'Your measurements, saved forever',naapP:'Give your naap once — we save it. Next time, just tell your name or phone number and your suit is stitched exactly your way. No measuring again.',waBtn:'Order on WhatsApp',galH:'Gallery',galSub:'A look inside our shop and craft.',visitH:'Visit Our Shop',mapTxt:'Google Map will appear here — shop address to be updated',footTag:'Cloth and tailoring under one roof.',builtBy:'Built by',call:'Call',timings:'Timings',address:'Address',phone:'Phone',navTikTok:'TikTok',ttH:'Watch Us on TikTok',ttSub:'Real shop videos — new cloth arrivals, stitching work and happy customers, straight from our TikTok.',ttFollowers:'Followers',ttLikes:'Likes',ttVideos:'Videos',ttFollow:'Follow @a.dotclothhouse',ttWatch:'Watch on TikTok'},
+ur:{navShop:'Kapra',navTailor:'Darzi / Silai',navGallery:'Gallery',navVisit:'Shop Par Aayein',heroKick:'KAPRA • SILAI • STYLE',ctaShop:'Kapra Dekhein',ctaTailor:'Silai Order Karein',colH:'Hamari Collections',colSub:'Behtareen unstitched kapra aur tayyar designs — har hafta naya stock.',tailH:'Silai / Tailoring',tailSub:'Shalwar kameez, Pathan suit aur kurta ki mahir silai.',thService:'Service',thRate:'Rate',naapH:'Aap ka naap, hamesha save',naapP:'Naap ek dafa dein — hum save kar lete hain. Agli dafa bas apna naam ya phone number batayein, suit bilkul aap ke naap ka silega. Dobara naap ki zaroorat nahi.',waBtn:'WhatsApp Par Order Karein',galH:'Gallery',galSub:'Hamari shop aur kaam ki jhalak.',visitH:'Shop Par Aayein',mapTxt:'Google Map yahan aayega — shop ka address jald update hoga',footTag:'Kapra aur silai, ek hi chhat ke neeche.',builtBy:'Built by',call:'Call Karein',timings:'Timings',address:'Address',phone:'Phone',navTikTok:'TikTok',ttH:'TikTok Par Dekhein',ttSub:'Shop ki asal videos — naya kapra, silai ka kaam aur khush customers, seedha hamare TikTok se.',ttFollowers:'Followers',ttLikes:'Likes',ttVideos:'Videos',ttFollow:'@a.dotclothhouse ko Follow Karein',ttWatch:'TikTok Par Dekhein'}};
 function seed(){const t=new Date().toISOString().slice(0,10);return{
-settings:{heroTitle:'Dress Like Royalty, Stitched To Perfection',heroSub:'Premium cloth from top brands and master tailoring — shalwar kameez and Pathan suits, made for you.',ann:'New winter collection arrived — visit the shop today!',address:'Main Bazaar — address to be updated',phone:'03XX-XXXXXXX',whatsapp:'923000000000',timings:'Mon–Sat 10am–9pm',tiktok:'',rates:[['Shalwar Kameez Stitching',1500],['Pathan Suit Stitching',2200],['Kurta Stitching',1200],['Alteration',400]]},
+settings:{heroTitle:'Dress Like Royalty, Stitched To Perfection',heroSub:'Premium cloth from top brands and master tailoring — shalwar kameez and Pathan suits, made for you.',ann:'New winter collection arrived — visit the shop today!',address:'Al-Syed Market, Kalaya Road, Kacha Paka Chowk, opposite Dilsher Hotel',phone:'03019886680',whatsapp:'923019886680',timings:'Mon–Sat 10am–9pm',tiktok:'https://www.tiktok.com/@a.dotclothhouse',rates:[['Shalwar Kameez Stitching',1500],['Pathan Suit Stitching',2200],['Kurta Stitching',1200],['Alteration',400]]},
 products:[{id:1,name:'Premium Wash & Wear Suit',cat:'Shalwar Kameez',price:2850,hue:45},{id:2,name:'Boski Pathan Suit',cat:'Pathan Suits',price:4200,hue:150},{id:3,name:'Winter Khaddar Suit',cat:'Seasonal',price:3400,hue:25},{id:4,name:'Cotton Unstitched — White',cat:'Shalwar Kameez',price:2200,hue:200},{id:5,name:'Latha Pathan Suit',cat:'Pathan Suits',price:3800,hue:90},{id:6,name:'Summer Lawn Kurta',cat:'Seasonal',price:1950,hue:320}],
 fields:[['Lambai','n'],['Chaati','n'],['Kamar','n'],['Baazu','n'],['Kandha','n'],['Ghera','n'],['Shalwar Lambai','n'],['Pauncha','n'],['Gala/Collar Style','t'],['Cuff Style','t'],['Notes','t']].map((f,i)=>({id:i+1,name:f[0],type:f[1],hidden:false})),
 customers:[{id:1,name:'Ahmed Raza',phone:'03001234567',m:{1:42,2:40,3:36,4:24,5:18,6:24,7:40,8:16,9:'Sherwani collar',10:'Round cuff',11:'Thora dhila rakhein'}},{id:2,name:'Bilal Khan',phone:'03219876543',m:{1:44,2:42,3:38,4:25,5:19,6:26,7:41,8:17,9:'Ban gala',10:'Square cuff',11:''}},{id:3,name:'Usman Tariq',phone:'03335551234',m:{1:41,2:38,3:34,4:23,5:17.5,6:23,7:39,8:15,9:'Gol gala',10:'Round cuff',11:'Pathan style pasand hai'}},{id:4,name:'Hassan Ali',phone:'03457778899',m:{1:43,2:41,3:37,4:24.5,5:18.5,6:25,7:40,8:16,9:'Sherwani collar',10:'Square cuff',11:''}}],
@@ -115,9 +153,15 @@ function renderPublic(){const L=I18N[lang],S=DB.settings;document.querySelectorA
 $('lEn').className=lang=='en'?'on':'';$('lUr').className=lang=='ur'?'on':'';
 $('ann').textContent=S.ann;$('heroTitle').textContent=S.heroTitle;$('heroSub').textContent=S.heroSub;
 const mq=['A.Dot Clothe House','Shalwar Kameez','Pathan Suits','Master Tailoring','Premium Brands','Naap Save System'];$('marq').innerHTML=[...mq,...mq].map(x=>`<span>✦ ${x}</span>`).join('');
-$('prodGrid').innerHTML=DB.products.map(p=>`<div class="card"><div class="tile" style="background:linear-gradient(135deg,hsl(${p.hue||45},45%,22%),hsl(${p.hue||45},60%,40%),#111)"></div><div class="b"><div class="cat">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div></div></div>`).join('')||'<div class="empty">No products yet</div>';
+const PIMGS=['assets/shop-fabric-roll.jpg','assets/shop-suit.jpg','assets/shop-shelves.jpg','assets/shop-customers.jpg','assets/shop-interior.jpg','assets/shop-fabric-roll.jpg'];
+$('prodGrid').innerHTML=DB.products.map((p,i)=>`<div class="card reveal"><div class="tilewrap"><img class="ph" src="${PIMGS[i%PIMGS.length]}" alt="${esc(p.name)}" loading="lazy"></div><div class="b"><div class="cat">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div></div></div>`).join('')||'<div class="empty">No products yet</div>';
 $('rateBody').innerHTML=S.rates.map(r=>`<tr><td>${esc(r[0])}</td><td class="price">${rs(r[1])}</td></tr>`).join('');
-$('galGrid').innerHTML=DB.products.slice(0,6).map((p,i)=>`<div class="card"><div class="tile" style="height:170px;background:repeating-linear-gradient(${i*30}deg,hsl(${p.hue||45},40%,18%),hsl(${p.hue||45},40%,18%) 10px,hsl(${p.hue||45},55%,32%) 10px,hsl(${p.hue||45},55%,32%) 20px)"></div><div class="b"><b>${esc(p.name)}</b></div></div>`).join('');
+const PHOTOS=[['assets/shop-customers.jpg','Customers choosing cloth'],['assets/shop-suit.jpg','Suit fitting in shop'],['assets/shop-interior.jpg','Inside A.Dot Clothe House'],['assets/shop-fabric-roll.jpg','Premium fabric rolls'],['assets/shop-shelves.jpg','Brand shelves']];
+$('galGrid').innerHTML=PHOTOS.map(p=>`<div class="card reveal"><div class="tilewrap"><img class="ph" src="${p[0]}" alt="${esc(p[1])}" loading="lazy"></div><div class="b"><b>${esc(p[1])}</b></div></div>`).join('');
+$('ttGrid').innerHTML=PHOTOS.map(p=>`<a class="vidcard reveal" href="https://www.tiktok.com/@a.dotclothhouse" target="_blank"><img src="${p[0]}" alt="${esc(p[1])}" loading="lazy"><div class="play"><span>▶</span></div><div class="cap">${esc(p[1])} — ${L.ttWatch||'Watch on TikTok'}</div></a>`).join('');
+document.querySelectorAll('.count').forEach(el=>{const to=+el.dataset.to;let cur=0;const step=Math.max(1,Math.round(to/50));const iv=setInterval(()=>{cur+=step;if(cur>=to){cur=to;clearInterval(iv)}el.textContent=cur.toLocaleString('en-PK')},30)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 $('addrTxt').innerHTML=`<b>${L.address}:</b> ${esc(S.address)}<br><b>${L.phone}:</b> ${esc(S.phone)}<br><b>${L.timings}:</b> ${esc(S.timings)}`;
 const wa='https://wa.me/'+S.whatsapp;$('fabWa').href=wa;$('waBtn2').href=wa;$('waOrder').href=wa;$('callBtn').href='tel:'+S.phone;$('callBtn').textContent=L.call}
 function route(){if(location.hash=='#admin'){$('publicView').style.display='none';$('adminView').style.display='block';renderAdmin()}else{$('publicView').style.display='block';$('adminView').style.display='none';renderPublic()}}
