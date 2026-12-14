@@ -290,7 +290,7 @@ h2{font-size:clamp(30px,5vw,56px)!important;letter-spacing:-.02em}
 <a class="btn small" href="#admin">Admin</a></div></header>
 
 <div class="hero"><div style="color:var(--gold);letter-spacing:3px;font-size:13px" data-i="heroKick"></div>
-<h1 id="heroTitle"></h1><p id="heroSub"></p>
+<h1 id="heroTitle"></h1>
 <div class="cta"><a class="btn" href="#collections" data-i="ctaShop"></a><a class="btn ghost" href="#tailor" data-i="ctaTailor"></a></div>
 <div class="hstats"><div><b>6,182</b><span data-i="ttFollowers"></span></div><div><b>94.9K</b><span data-i="ttLikes"></span></div><div><b>127</b><span data-i="ttVideos"></span></div></div>
 <div class="scrolldown">⌄</div></div>
@@ -376,7 +376,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';set
 function setLang(l){lang=l;localStorage.setItem('adot_lang',l);renderPublic()}
 function renderPublic(){const L=I18N[lang],S=DB.settings;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]||'');
 $('lEn').className=lang=='en'?'on':'';$('lUr').className=lang=='ur'?'on':'';
-$('ann').textContent=S.ann;$('heroTitle').textContent=S.heroTitle;$('heroSub').textContent=S.heroSub;
+$('ann').textContent=S.ann;$('heroTitle').textContent=S.heroTitle;
 const mq=['A.Dot Clothe House','Shalwar Kameez','Pathan Suits','Master Tailoring','Premium Brands','Naap Save System'];$('marq').innerHTML=[...mq,...mq].map(x=>`<span>✦ ${x}</span>`).join('');
 const PIMGS=['assets/ai-fabrics.webp','assets/ai-suits.webp','assets/ai-hero-shop-crop.webp','assets/ai-tailor.webp','assets/ai-suits.webp','assets/ai-fabrics.webp'];
 $('prodGrid').innerHTML=DB.products.map((p,i)=>`<div class="card reveal"><div class="tilewrap"><img class="ph" src="${PIMGS[i%PIMGS.length]}" alt="${esc(p.name)}" loading="lazy"></div><div class="b"><div class="cat">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div></div></div>`).join('')||'<div class="empty">No products yet</div>';
