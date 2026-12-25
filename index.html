@@ -383,6 +383,11 @@ khata:[{id:1,cust:'Ahmed Raza',type:'Udhaar',amount:1200,date:t,note:'Boski suit
 stock:[{id:1,name:'Boski Safed',brand:'Boski',color:'Safed',meters:100,cost:450,price:700,sold:28,date:t},{id:2,name:'Winter Khaddar',brand:'Khaddar',color:'Brown',meters:60,cost:380,price:600,sold:52,date:t},{id:3,name:'Wash & Wear',brand:'Grace',color:'Halka Neela',meters:120,cost:300,price:500,sold:35,date:t},{id:4,name:'Latha',brand:'Latha',color:'Cream',meters:50,cost:320,price:520,sold:47,date:t},{id:5,name:'Cotton White',brand:'Cotton',color:'Safed',meters:80,cost:280,price:450,sold:20,date:t}],
 expenses:[{id:1,date:t,note:'Chai / refreshment',amount:300},{id:2,date:t,note:'Transport',amount:500}]}}
 let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){DB=seed()}
+(function(){const NEWF=seed().fields;const old=DB.fields||[];
+if(!old.some(f=>f.grp)){const map={'Lambai':'Lambai','Chaati':'Chaati','Kamar':'Kamar','Baazu':'Baazu','Kandha':'Teera (Kandha)','Ghera':'Ghera','Shalwar Lambai':'Shalwar Lambai','Pauncha':'Pancha','Gala/Collar Style':'Collar / Ban Style','Cuff Style':'Cuff Style','Notes':'Notes'};
+const idMap={};old.forEach(f=>{const n=map[f.name];const nf=NEWF.find(x=>x.name==n);if(nf)idMap[f.id]=nf.id});
+(DB.customers||[]).forEach(c=>{const m={};Object.keys(c.m||{}).forEach(k=>{if(idMap[k])m[idMap[k]]=c.m[k]});c.m=m});
+DB.fields=NEWF;save()}})();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
 let lang=localStorage.getItem('adot_lang')||'en';
 let user=JSON.parse(localStorage.getItem('adot_user')||'null');
